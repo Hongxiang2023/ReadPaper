@@ -28,12 +28,12 @@ jobs:
       - name: Fetch papers and email digest
         run: python -m paper_radar --config config.json --require-email
         env:
-          SMTP_HOST: smtp.office365.com
+          SMTP_HOST: smtp.gmail.com
           SMTP_PORT: "587"
           SMTP_TLS: "true"
-          SMTP_USERNAME: fhx@engineering.upenn.edu
+          SMTP_USERNAME: fuhongxiang.2001@gmail.com
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
-          DIGEST_FROM: fhx@engineering.upenn.edu
+          DIGEST_FROM: fuhongxiang.2001@gmail.com
       - uses: actions/cache/save@v4
         if: success()
         with:

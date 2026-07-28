@@ -58,18 +58,17 @@ Commit the project, including `config.json`, to a private GitHub repository.
 The delivery address and topic list are not secret; SMTP credentials must not be
 committed.
 
-This repository is preconfigured for the Penn Microsoft 365 sender
-`fhx@engineering.upenn.edu` through `smtp.office365.com:587`. In the GitHub
-repository, open **Settings → Secrets and variables → Actions**, then create:
+This repository is preconfigured to send from
+`fuhongxiang.2001@gmail.com` through `smtp.gmail.com:587` and deliver to
+`fhx@engineering.upenn.edu`. In the GitHub repository, open **Settings →
+Secrets and variables → Actions**, then create:
 
 ```text
 SMTP_PASSWORD
 ```
 
-Use the app password or SMTP-specific credential supplied for the account, not a
-normal Penn password. If Penn has disabled authenticated SMTP for the account,
-an administrator must enable it or a different mail-delivery provider is
-required.
+Use a Google app password, not the normal Google account password. Google
+requires 2-Step Verification before an app password can be generated.
 
 The included workflow runs daily at 12:17 UTC and can also be started from the
 Actions tab. It runs the tests first, requires successful email delivery, stores
