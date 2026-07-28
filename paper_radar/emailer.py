@@ -24,6 +24,8 @@ def send(subject: str, html: str, configured_recipient: str = "") -> bool:
         username = os.environ.get("SMTP_USERNAME")
         password = os.environ.get("SMTP_PASSWORD")
         if username and password:
-            client.login(username, password)
+            # Google displays app passwords in four-character groups. Secrets
+            # copied from that screen may retain spaces or line breaks.
+            client.login(username, "".join(password.split()))
         client.send_message(message)
     return True
