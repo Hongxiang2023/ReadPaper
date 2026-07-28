@@ -1,0 +1,22 @@
+{
+  "journals": [
+    {"name": "Nature", "issn": "1476-4687"},
+    {"name": "Science", "issn": "1095-9203"}
+  ],
+  "topics": [
+    "large language model",
+    "machine learning",
+    "artificial intelligence"
+  ],
+  "exclude": [
+    "editorial",
+    "correction"
+  ],
+  "minimum_score": 2,
+  "lookback_days": 3,
+  "max_results": 30,
+  "contact_email": "",
+  "delivery_to": "",
+  "output_dir": "digests",
+  "database": "data/paper-radar.sqlite3"
+}

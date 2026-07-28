@@ -1,0 +1,47 @@
+name: Daily paper digest
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 12:17 UTC avoids the busiest top-of-hour scheduling window.
+    - cron: "17 12 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - uses: actions/cache/restore@v4
+        with:
+          path: data/paper-radar.sqlite3
+          key: paper-radar-state-${{ github.run_id }}
+          restore-keys: paper-radar-state-
+      - name: Fetch papers and email digest
+        run: python -m paper_radar --config config.json --require-email
+        env:
+          SMTP_HOST: smtp.office365.com
+          SMTP_PORT: "587"
+          SMTP_TLS: "true"
+          SMTP_USERNAME: fhx@engineering.upenn.edu
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          DIGEST_FROM: fhx@engineering.upenn.edu
+      - uses: actions/cache/save@v4
+        if: success()
+        with:
+          path: data/paper-radar.sqlite3
+          key: paper-radar-state-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paper-digest-${{ github.run_id }}
+          path: digests/
+          if-no-files-found: ignore
